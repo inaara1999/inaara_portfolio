@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inaara Shamshuddin Lakhani — Growth &amp; Product Marketing</title>
+  <style>
+    :root {
+      --bg: #f8f8f7;
+      --surface: #ffffff;
+      --surface-alt: #f1f1ef;
+      --text: #111111;
+      --muted: #5c5c5a;
+      --border: #deded9;
+      --accent: #111111;
+      --polaroid-bg: #ffffff;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e0e10;
+      --surface: #161619;
+      --surface-alt: #1f1f24;
+      --text: #f3f3f2;
+      --muted: #a1a1aa;
+      --border: #2a2a30;
+      --accent: #f3f3f2;
+      --polaroid-bg: #1c1c21;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { border-color: var(--text); }
+    .btn.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.1;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 26px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .metric span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Floating Polaroids */
+    .polaroid-stage {
+      position: relative;
+      min-height: 350px;
+      display: grid;
+      place-items: center;
+    }
+
+    .polaroid {
+      position: relative;
+      width: 245px;
+      background: var(--polaroid-bg);
+      border: 1px solid var(--border);
+      padding: 10px 10px 34px;
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, z-index 0.2s ease;
+    }
+
+    .polaroid.p1 { transform: rotate(-5deg) translate(-34px, 0); z-index: 2; }
+    .polaroid.p2 { transform: rotate(6deg) translate(46px, -68px); z-index: 3; }
+    .polaroid.p3 { transform: rotate(-3deg) translate(8px, -110px); z-index: 1; }
+
+    .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 10; }
+
+    .photo-frame {
+      height: 148px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .photo-1 { background: linear-gradient(135deg, #1d3557, #e63946); }
+    .photo-2 { background: linear-gradient(135deg, #2b2d42, #00b4d8); }
+    .photo-3 { background: linear-gradient(135deg, #3d405b, #f4a261); }
+
+    .polaroid figcaption {
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 500;
+    }
+
+    /* Career Timeline */
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .timeline-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .timeline-trigger:hover { background: var(--surface-alt); }
+
+    .role-title { font-weight: 600; font-size: 1rem; }
+    .role-meta { color: var(--muted); font-size: 0.88rem; }
+    .chevron { font-size: 0.9rem; color: var(--muted); }
+
+    .timeline-panel {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .timeline-item.open .timeline-panel { display: block; padding-top: 14px; }
+
+    /* Proof of Work Grid */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    .hidden-view { display: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 54px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .polaroid-stage { min-height: 280px; }
+      .polaroid.p1 { transform: rotate(-4deg) translate(-16px, 0); }
+      .polaroid.p2 { transform: rotate(5deg) translate(28px, -50px); }
+      .polaroid.p3 { transform: rotate(-2deg) translate(0, -90px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top" onclick="switchView('overview')">Inaara Lakhani</a>
+      <div class="nav-actions">
+        <button class="btn active" id="nav-overview" onclick="switchView('overview')">Overview</button>
+        <button class="btn" id="nav-pow" onclick="switchView('pow')">Proof of Work</button>
+        <button class="btn" id="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- OVERVIEW VIEW -->
+    <div id="view-overview">
+      <section class="hero" style="border-top: 0;">
+        <div>
+          <div class="eyebrow">Growth &amp; Product Marketing · Mumbai</div>
+          <h1>Full-stack marketer building GTM engines, communities &amp; launches.</h1>
+          <p class="lead">
+            Inaara Shamshuddin Lakhani is Senior Lead – Marketing at XChain Technologies FZCO (Toyow),
+            with prior growth and communications roles across NORDEK, Shardeum, Polygon Labs, and Eblity.
+          </p>
+          <div class="metrics">
+            <div class="metric">
+              <strong>51,000+</strong>
+              <span>Toyow Genesis Airdrop</span>
+            </div>
+            <div class="metric">
+              <strong>$0.15</strong>
+              <span>Toyow TGE Benchmark</span>
+            </div>
+            <div class="metric">
+              <strong>9.8 CGPA</strong>
+              <span>TYBMS · Somaiya</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid-stage" aria-label="Event Polaroids">
+          <figure class="polaroid p1">
+            <div class="photo-frame photo-1">Devcon · Privacy Hub</div>
+            <figcaption>Aztec, Starknet &amp; Coinbase</figcaption>
+          </figure>
+          <figure class="polaroid p2">
+            <div class="photo-frame photo-2">Hyperliquid Side Event</div>
+            <figcaption>Promotions &amp; Ops</figcaption>
+          </figure>
+          <figure class="polaroid p3">
+            <div class="photo-frame photo-3">Campaign Archives</div>
+            <figcaption>TGEs, Hackathons &amp; Events</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="timeline">
+        <div class="section-head">
+          <h2>Career Timeline</h2>
+          <span class="role-meta">Click any role to expand details</span>
+        </div>
+        <div id="timeline-list"></div>
+      </section>
+    </div>
+
+    <!-- PROOF OF WORK VIEW -->
+    <div id="view-pow" class="hidden-view">
+      <section style="border-top: 0; padding-top: 52px;">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Selected Case Studies</div>
+            <h2>Proof of Work</h2>
+          </div>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div class="grid" id="pow-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>Inaara Shamshuddin Lakhani · BMS Marketing (Somaiya Vidyavihar)</span>
+      <span>Monochrome editorial portfolio with color campaign highlights</span>
+    </div>
+  </footer>
+
+  <script>
+    const roles = [
+      {
+        title: "Senior Lead – Marketing",
+        org: "XChain Technologies FZCO (Toyow)",
+        period: "Remote · Mumbai",
+        summary: "Leads GTM strategy across content, community, PR, partnerships, the Genesis Airdrop (51,000+ participants), $0.15 TGE execution, and analytics across X, Meta, LinkedIn, and Google Analytics."
+      },
+      {
+        title: "Senior Growth Marketing Manager",
+        org: "NORDEK",
+        period: "Oct 2023 – Sep 2024",
+        summary: "Drove growth campaigns and ecosystem launches including Starnest, partnerships, and user acquisition initiatives."
+      },
+      {
+        title: "Social & Communications",
+        org: "Shardeum",
+        period: "Mar 2023 – Sep 2023",
+        summary: "Managed developer-facing communications, Ask a Developer programming, and community narratives."
+      },
+      {
+        title: "Growth & Marketing",
+        org: "Polygon Labs",
+        period: "Jun 2022 – Feb 2023",
+        summary: "Supported ecosystem growth, campaign execution (including Flipverse transition context), and partner activations."
+      },
+      {
+        title: "Growth Marketing Associate",
+        org: "Eblity",
+        period: "Feb 2021 – Jun 2022",
+        summary: "Executed performance and growth experiments, lifecycle messaging, and funnel reporting."
+      },
+      {
+        title: "Social Media Head (Intern) · Event Executive · Founder",
+        org: "Riidl · Falcon Events · Shopitnow",
+        period: "2017 – 2019",
+        summary: "Early career foundations spanning innovation-lab social strategy, live event operations, and independent commerce."
+      }
+    ];
+
+    const caseStudies = [
+      {
+        title: "Toyow Token & Genesis Airdrop",
+        category: "GTM & TGE",
+        detail: "Scaled community participation to 51,000+ Genesis Airdrop users leading into a $0.15 TGE milestone with coordinated PR, KOLs, and multi-channel attribution."
+      },
+      {
+        title: "Devcon Privacy Hub & Hyperliquid Side Event",
+        category: "Events",
+        detail: "Hosted Privacy Hub programming featuring speakers from Aztec, Starknet, and Coinbase; managed promotions and on-the-ground operations for the Hyperliquid side event."
+      },
+      {
+        title: "NORDEK Starnest Launch",
+        category: "GTM & TGE",
+        detail: "Coordinated launch messaging, partner amplification, and growth loops for the Starnest rollout."
+      },
+      {
+        title: "Shardeum Ask a Developer & Ecosystem",
+        category: "Community",
+        detail: "Built technical Q&A touchpoints, crypto debit card narratives, and developer-first social programming."
+      },
+      {
+        title: "Darwin Biohackathon & Designathon",
+        category: "Community",
+        detail: "Supported hackathon positioning, builder outreach, and showcase storytelling."
+      },
+      {
+        title: "Flipverse & NFT Initiatives",
+        category: "GTM & TGE",
+        detail: "Navigated brand evolution and campaign rollouts across NFT and consumer-facing Web3 drops."
+      }
+    ];
+
+    const timelineList = document.getElementById("timeline-list");
+    roles.forEach((r, idx) => {
+      const el = document.createElement("div");
+      el.className = "timeline-item" + (idx === 0 ? " open" : "");
+      el.innerHTML = `
+        <button class="timeline-trigger" onclick="this.parentElement.classList.toggle('open')">
+          <div>
+            <div class="role-title">${r.title} · ${r.org}</div>
+            <div class="role-meta">${r.period}</div>
+          </div>
+          <span class="chevron">+</span>
+        </button>
+        <div class="timeline-panel">${r.summary}</div>
+      `;
+      timelineList.appendChild(el);
+    });
+
+    const categories = ["All", "GTM & TGE", "Events", "Community"];
+    let activeCategory = "All";
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("pow-grid");
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      categories.forEach(cat => {
+        const b = document.createElement("button");
+        b.className = "btn" + (cat === activeCategory ? " active" : "");
+        b.textContent = cat;
+        b.onclick = () => { activeCategory = cat; renderFilters(); renderCards(); };
+        filtersEl.appendChild(b);
+      });
+    }
+
+    function renderCards() {
+      gridEl.innerHTML = "";
+      caseStudies
+        .filter(c => activeCategory === "All" || c.category === activeCategory)
+        .forEach(c => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+            <div>
+              <span class="tag">${c.category}</span>
+              <h3>${c.title}</h3>
+              <p>${c.detail}</p>
+            </div>
+          `;
+          gridEl.appendChild(card);
+        });
+    }
+
+    function switchView(view) {
+      const isPow = view === "pow";
+      document.getElementById("view-overview").classList.toggle("hidden-view", isPow);
+      document.getElementById("view-pow").classList.toggle("hidden-view", !isPow);
+      document.getElementById("nav-overview").classList.toggle("active", !isPow);
+      document.getElementById("nav-pow").classList.toggle("active", isPow);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("theme-toggle").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    renderFilters();
+    renderCards();
+  </script>
+</body>
+</html>
